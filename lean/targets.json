@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-183322-BE6F-PeriodicUnforcedNavierStokesGlobalSmoothExistence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every viscosity $\\nu>0$ and every admissible periodic initial velocity $u_0$, prove that for $f\\equiv 0$ there is a global smooth periodic solution on the three-dimensional torus.\n\nWrite $u_0(x)$ for the initial velocity, $f(x,t)$ for the external force, $u(x,t)\\in\\mathbb{R}^3$ for the velocity and $p(x,t)\\in\\mathbb{R}$ for the pressure. For $x\\in\\mathbb{R}^3$ and $t\\ge 0$, the equations and initial condition are\n\n$$\n\\partial_t u+(u\\cdot\\nabla_x)u=\\nu\\Delta_x u-\\nabla_x p+f,\\qquad\n\\nabla_x\\cdot u=0,\\qquad u(x,0)=u_0(x).\n$$\n\nHere $\\Delta_x$ is the spatial Laplacian applied to each velocity component. A global smooth solution has $u,p\\in C^\\infty(\\mathbb{R}^3\\times[0,\\infty))$, with smoothness up to $t=0$.\n\nIn the periodic setting $u$ and $p$ are both one-periodic in each spatial coordinate for every $t\\ge 0$. The equations use their lifts from the torus $\\mathbb{R}^3/\\mathbb{Z}^3$.\n\nThis statement is alternative B of the four alternatives in the Clay problem.",
+          "title": "Three-dimensional Navier–Stokes equations on the torus with zero force and global smooth existence",
+          "value": "This target expresses global smooth existence of both velocity and periodic pressure for arbitrary smooth divergence-free periodic data with zero force."
+        },
+        "zh": {
+          "statement": "证明对每个黏性系数 $\\nu>0$ 和每个满足下述条件的周期初始速度 $u_0$，当 $f\\equiv 0$ 时，三维环面上存在全局光滑周期解。\n\n记 $u_0(x)$ 为初始速度，$f(x,t)$ 为外力，$u(x,t)\\in\\mathbb{R}^3$ 为速度，$p(x,t)\\in\\mathbb{R}$ 为压力。对 $x\\in\\mathbb{R}^3$ 和 $t\\ge 0$，方程与初始条件为\n\n$$\n\\partial_t u+(u\\cdot\\nabla_x)u=\\nu\\Delta_x u-\\nabla_x p+f,\\qquad\n\\nabla_x\\cdot u=0,\\qquad u(x,0)=u_0(x).\n$$\n\n其中 $\\Delta_x$ 对速度的各分量施加空间拉普拉斯算子。全局光滑解满足 $u,p\\in C^\\infty(\\mathbb{R}^3\\times[0,\\infty))$，光滑性包括 $t=0$。\n\n周期情形要求 $u$ 与 $p$ 在每个 $t\\ge 0$ 都对各空间坐标以一为周期。方程以它们从三维环面 $\\mathbb{R}^3/\\mathbb{Z}^3$ 提升到全空间后的函数书写。\n\n这是克雷原题四个选项中的分支 B。",
+          "title": "三维 Navier–Stokes 方程的周期无外力全局光滑解",
+          "value": "形式化任意光滑无散周期初值在无外力下能否产生全局光滑的周期速度与压力。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Charles L. Fefferman"
+        ],
+        "locator": "Page 2, alternative B, equations 1–3, 8, 10 and 11, with the pressure erratum on PDF page 6.",
+        "path": "README.md",
+        "prior_credit": "Charles L. Fefferman prepared the official Clay problem description. The Formal Conjectures Authors supplied the corresponding formal statement.",
+        "revision": "843117ab2e780e42e62a2bbe2c16afc1b010948c",
+        "sha256": "d4e99e57652922a18707f8b8a18c2f18ea866122bc5a744865715f7c7c0df73c"
+      },
+      "state": "preparing",
+      "target_digest": "b583a3d7b219da33ca952f9a874c254e92d8346f0efe06c3dfcfd80e2fd2e93b"
+    }
+  }
 }
