@@ -24,6 +24,30 @@
           "value": "形式化任意光滑无散周期初值在无外力下能否产生全局光滑的周期速度与压力。"
         }
       },
+      "review": {
+        "boundary_cases": "The equations use the within-time derivative at zero, and the velocity and pressure are periodic there as well. Viscosity is strictly positive and lattice invariance applies at the seams of the torus.",
+        "correspondence": {
+          "conclusion": "There exists a jointly smooth velocity and pressure pair satisfying (1)–(3) throughout the nonnegative half-line, with both fields spatially one-periodic.",
+          "correspondence": "Unfolding the Lean predicates gives the component equations on the periodic lifts and enforces the two solution periodicities, including pressure. Positive unit shifts imply all integer translations.",
+          "definitions": "Three-dimensional Euclidean fields invariant under each unit-coordinate shift represent fields on the three-dimensional torus. Divergence is the spatial Jacobian trace, and the momentum equation uses the within-time derivative and the spatial Laplacian and pressure gradient.",
+          "hypotheses": "At each positive viscosity the data range over every smooth divergence-free initial velocity invariant under the three coordinate unit translations, and the external force is zero.",
+          "reviewer": "site-review-JGA-7b5_NOorqrAEnTat5QIr91Mnr2GntI3xzM9IFWA",
+          "scope": "This proposition is the unforced torus existence alternative (B), with the pressure erratum. Fefferman supplies the original statement and the pinned Formal Conjectures file supplies the upstream formal statement.",
+          "source_statement": "Fefferman’s official Clay statement, printed page 2, alternative (B), invokes equations (1)–(3), (8), (10) and (11), with the pressure condition in the first sentence of the errata on PDF page 6."
+        },
+        "dependencies": "The frozen target uses Mathlib and its own predicates. The upstream Formal Conjectures declaration is used for statement comparison. Its placeholder proof supplies no proof of the frozen proposition.",
+        "domains": "The spatial argument is the lift in three-dimensional Euclidean space of a torus point and time ranges over the closed nonnegative half-line. Initial velocity, velocity and force are vector-valued, and pressure is scalar-valued.",
+        "evidence": {
+          "audit_sha256": "23919d0235ceebfb343e972364d400d9a0c249f494e29c573898673cb89d607b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "81b320fdc79fb85dd8ed31abb084631c31c26d610b76fcbf1911641d6512eaa2"
+        },
+        "nonvacuity": "A nonzero constant initial velocity gives a nonzero admissible input and a constant global velocity with zero pressure when the force is zero.",
+        "preparer": "site-publication-7cc3cd8ee6f26e5a6ba0ac00b2979fa6abc815dc",
+        "reviewer": "site-review-JGA-7b5_NOorqrAEnTat5QIr91Mnr2GntI3xzM9IFWA",
+        "source_sha256": "d83a516ba7ea47da9d302373203b4b81178c8786cbbcadcbf8e958fa43d7977a",
+        "target_digest": "b583a3d7b219da33ca952f9a874c254e92d8346f0efe06c3dfcfd80e2fd2e93b"
+      },
       "source": {
         "authors": [
           "Charles L. Fefferman"
@@ -34,7 +58,7 @@
         "revision": "7cc3cd8ee6f26e5a6ba0ac00b2979fa6abc815dc",
         "sha256": "d83a516ba7ea47da9d302373203b4b81178c8786cbbcadcbf8e958fa43d7977a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b583a3d7b219da33ca952f9a874c254e92d8346f0efe06c3dfcfd80e2fd2e93b"
     }
   }

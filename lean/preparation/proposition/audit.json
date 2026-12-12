@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The initial time is included and every finite positive time is in the domain.",
+      "clause": "space-and-time",
+      "conclusion": "The vector velocity and scalar pressure have the spatial and temporal domains used in Fefferman’s equations (1)–(3).",
+      "definitions": "EuclideanSpace ℝ (Fin 3) is real three-dimensional Euclidean space, and clayNSSpacetime is its product with the closed nonnegative half-line.",
+      "dependencies": "The target uses Mathlib’s EuclideanSpace, real numbers and Set.Ici.",
+      "hypotheses": "The periodic predicates impose lattice invariance on the fields on Euclidean space so that they descend to the torus.",
+      "nonvacuity": "Both the zero fields and the constant spatial velocity fields are defined on the entire periodic spacetime.",
+      "quantifiers": "The spatial coordinates are indexed by Fin 3 and time ranges over all real t with t ≥ 0.",
+      "scope_and_credit": "The domain specializes the dimension-parametric Formal Conjectures definitions to dimension three for Fefferman’s alternative B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition holds on all of space at the initial time and covers the zero field.",
+      "clause": "smooth-solenoidal-initial-velocity",
+      "conclusion": "The Lean predicate gives the smooth divergence-free initial velocity assumption following equation (3) in the Clay text.",
+      "definitions": "The trace of the real Fréchet derivative is the sum of the three coordinate derivatives of the corresponding velocity components.",
+      "dependencies": "The target uses Mathlib’s ContDiff, fderiv and the trace of a linear endomorphism, as in the upstream InitialVelocityCondition.",
+      "hypotheses": "The conjunction requires infinite differentiability and zero divergence of the same initial velocity.",
+      "nonvacuity": "Every constant vector field is smooth and has zero Jacobian trace, and it also satisfies the period conditions.",
+      "quantifiers": "The Jacobian trace must vanish at every spatial point for the initial field bound by the target.",
+      "scope_and_credit": "This predicate expresses initial incompressibility for the three-dimensional data of alternative B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The within derivative uses the right-hand time derivative at zero and the usual time derivative at positive times.",
+      "clause": "momentum-equation",
+      "conclusion": "The equality has the time and advective terms on the left and viscosity times the spatial Laplacian, minus the pressure gradient, plus the force on the right, as in equation (1).",
+      "definitions": "Applying the spatial derivative of the velocity to the velocity vector gives the convective term, Δ acts on the spatial velocity components, and gradient differentiates the real pressure in space.",
+      "dependencies": "The equation uses Mathlib’s derivWithin, fderiv, scoped Laplacian and gradient and agrees with the pinned upstream NavierStokesExistenceAndSmoothness predicate.",
+      "hypotheses": "Joint smoothness on the closed spacetime makes the derivatives in the pointwise equation meaningful on their stated domains.",
+      "nonvacuity": "With zero initial velocity, zero force, zero velocity and zero pressure, all terms in the momentum equation are zero.",
+      "quantifiers": "The equality holds at every spatial point and every nonnegative time for the same fields and force.",
+      "scope_and_credit": "Equation (1) is the classical incompressible Navier–Stokes equation for alternative B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The divergence condition includes the slice at zero and there the pointwise velocity equals the initial field exactly.",
+      "clause": "incompressibility-and-initial-trace",
+      "conclusion": "The two conjunctions impose equations (2) and (3) for the velocity and the chosen initial data.",
+      "definitions": "Divergence is the trace of the spatial Fréchet derivative of the velocity at fixed time.",
+      "dependencies": "These clauses depend on clayNSDivergenceFree, which unfolds directly to the Mathlib Jacobian trace expression.",
+      "hypotheses": "The fields in these conditions are the same jointly smooth fields used in the momentum equation.",
+      "nonvacuity": "Zero velocity for zero data exhibits both conditions with the momentum equation for zero force.",
+      "quantifiers": "The divergence condition ranges over every nonnegative time and all spatial points, and the initial equality ranges over every spatial point.",
+      "scope_and_credit": "Fefferman’s equations (2) and (3) are retained in the solution criterion of alternative B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the differentiability condition is relative to the closed half-space and the mathematical domain consists of nonnegative times.",
+      "clause": "joint-smoothness",
+      "conclusion": "This is the joint smoothness condition in Fefferman’s equation (11) on the closed nonnegative spacetime.",
+      "definitions": "The curried fields are uncurried for ContDiffOn so the derivatives concern all spacetime coordinates jointly.",
+      "dependencies": "The definition uses Mathlib’s ContDiffOn on the product with Set.Ici and uses the same domain as the pinned statement.",
+      "hypotheses": "Smoothness applies to the same pair of fields as the pointwise equations and initial trace.",
+      "nonvacuity": "Constant fields are smooth on this domain, and zero velocity and pressure satisfy the smoothness test globally.",
+      "quantifiers": "The solution criterion requires infinite differentiability of both the velocity and the pressure on the entire product domain.",
+      "scope_and_credit": "This clause is part of the classical solution class specified by equations (10) and (11) with the pressure erratum for alternative B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Invariance under each negative unit shift follows by substituting a shifted point in the positive-shift equality.",
+      "clause": "initial-spatial-periodicity",
+      "conclusion": "A smooth field obeying these unit shifts descends to the torus, and the lift of each smooth torus field obeys all three equalities.",
+      "definitions": "EuclideanSpace.single j (1 : ℝ) is the j-th coordinate unit vector, and its shifts generate the integer lattice.",
+      "dependencies": "The predicate agrees with the upstream IsOnePeriodic and InitialVelocityConditionPeriodic at dimension three.",
+      "hypotheses": "The periodic initial predicate conjoins invariance with smoothness and divergence freedom.",
+      "nonvacuity": "Constant initial fields, including nonzero constants, satisfy all the initial conditions.",
+      "quantifiers": "The equality for the initial field is universal in the spatial point and the three coordinate indices.",
+      "scope_and_credit": "The initial condition is the initial-velocity part of Fefferman’s equation (8) for alternative B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both periodicity predicates include the slice at time zero, and the pressure remains free to be shifted by a smooth function of time alone.",
+      "clause": "velocity-and-pressure-periodicity",
+      "conclusion": "The two periodicity conjuncts give the periodic velocity of equation (10) and the periodic pressure required by the first sentence of the Clay PDF errata.",
+      "definitions": "The same clayNSOnePeriodic predicate applies to the vector velocity and scalar pressure at each fixed time.",
+      "dependencies": "The target agrees with the two isOnePeriodic fields of upstream NavierStokesExistenceAndSmoothnessPeriodic.",
+      "hypotheses": "Both fields also satisfy classical smoothness and the shared equations, and the velocity realizes the initial trace.",
+      "nonvacuity": "A constant velocity and zero pressure solve the unforced equations for the corresponding constant initial velocity and satisfy both spatial periodicity predicates.",
+      "quantifiers": "There is a single pair of fields in the solution predicate, and the velocity and pressure each obey all three spatial shifts for every nonnegative time.",
+      "scope_and_credit": "Fefferman’s alternative B uses the torus solution class with the pressure erratum on PDF page 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The force also vanishes at the initial slice, and every derivative of the force is zero.",
+      "clause": "zero-external-force",
+      "conclusion": "Substitution of the zero function into the solution predicate makes equation (1) the unforced equation in the source.",
+      "definitions": "The function with two ignored arguments returns the zero vector at every spatial point and time.",
+      "dependencies": "The force is passed directly into the locally defined solution predicate, in agreement with the pinned statement’s zero force.",
+      "hypotheses": "The universal initial data may vary while the force is fixed.",
+      "nonvacuity": "The zero force satisfies both rapid decay and spatial periodicity, and zero initial data admit the global zero solution.",
+      "quantifiers": "The same identically zero force is used for every positive viscosity and all admissible initial fields.",
+      "scope_and_credit": "The zero force is an explicit part of Fefferman’s alternative B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero viscosity lies outside the hypothesis, and the conditions at time zero still apply for every included viscosity.",
+      "clause": "viscosity-and-existence-quantifiers",
+      "conclusion": "This matches the existence direction of alternative B on page 2 and requires a solution across the full nonnegative time domain.",
+      "definitions": "Unfolding clayNSPeriodicSolution exhibits the existential pair and its classical and periodicity conditions.",
+      "dependencies": "The local solution predicate unfolds to the same proposition as the pinned navier_stokes_existence_and_smoothness_periodic.",
+      "hypotheses": "The only restrictions on data are smoothness, zero divergence and spatial unit periodicity, and the external force is fixed to zero.",
+      "nonvacuity": "Nonzero constant initial velocities belong to the universally quantified class, and the corresponding constant velocity with zero pressure gives an example.",
+      "quantifiers": "For every positive viscosity and every admissible initial velocity, the result asks for one velocity and pressure pair, which may depend on both inputs.",
+      "scope_and_credit": "The target covers Fefferman’s alternative B, and the Formal Conjectures Authors provide the corresponding upstream statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "81b320fdc79fb85dd8ed31abb084631c31c26d610b76fcbf1911641d6512eaa2",
+  "repository": "lean4human/L4H-20261212-183322-BE6F-PeriodicUnforcedNavierStokesGlobalSmoothExistence",
+  "reviewer_operation": "site-review-JGA-7b5_NOorqrAEnTat5QIr91Mnr2GntI3xzM9IFWA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original alternative (B) ranges over positive viscosity and every smooth divergence-free spatially one-periodic initial velocity in dimension three, with zero force. The target uses exactly these hypotheses and requires a single globally smooth velocity and pressure pair solving the three pointwise equations and initial trace. The three generator shifts give the periodic velocity from equation (10) and the periodic pressure from the PDF errata. Smoothness through the initial time gives equation (11), and the velocity and pressure conditions match the pinned branch B declaration.",
+  "source_digest": "d83a516ba7ea47da9d302373203b4b81178c8786cbbcadcbf8e958fa43d7977a",
+  "target_id": "proposition"
+}
